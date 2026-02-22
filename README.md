@@ -1,86 +1,127 @@
 # 📡 MONITORING DEVICE YURXZ v8.0
 
-Script monitoring Roblox otomatis yang mengirim laporan ke Discord Webhook secara berkala.
+> Script monitoring Roblox berbasis Discord Webhook — pantau karakter kamu secara real-time langsung ke Discord!
 
 ---
 
-## ✨ Fitur
+## ✨ Fitur Utama
 
-- 📊 Laporan otomatis ke Discord Webhook (Ping, RAM, FPS, CPU)
-- 👤 Nama akun tersembunyi dengan spoiler Discord
-- 🖼️ Avatar Roblox otomatis di setiap laporan
-- 💰 Tracking coin/currency otomatis (C$, Coins, Money, dll)
-- ⭐ Tracking Level/Rank
-- 📍 Posisi karakter real-time
-- 😴 Deteksi AFK otomatis
-- ⚠️ Alert disconnect otomatis
-- 💾 Save webhook & Discord ID permanen (tidak hilang saat ganti server)
-- 🎣 Deteksi status fishing (Fisch)
-- ⏱️ Pilihan interval laporan (30s, 1m, 2m, 5m)
+- **📊 Laporan otomatis ke Discord** — kirim embed kaya informasi secara berkala ke webhook Discord
+- **💰 Coin Tracker** — deteksi otomatis nilai koin/uang dari leaderstats (Coins, Money, Cash, Gold, C$, Shells, dll)
+- **⚡ Coin Rate / Jam** — hitung estimasi pendapatan koin per jam selama sesi
+- **🐟 Status Fisch** — deteksi aktivitas memancing (Casting, Reeling, Menunggu, Fishing)
+- **😴 AFK Detection** — deteksi otomatis jika karakter tidak bergerak lebih dari 60 detik
+- **📶 Monitor Performa** — ping, FPS, CPU load, dan penggunaan memory
+- **🔴 Disconnect Alert** — kirim notifikasi & mention Discord ID saat koneksi terputus
+- **💾 Simpan Konfigurasi** — webhook URL & Discord ID tersimpan otomatis (via file + getgenv)
+- **🖥️ GUI Compact** — antarmuka kecil, bisa di-drag, auto-fade setelah start
+- **🔒 Anti-Duplicate** — otomatis hentikan instance lama sebelum jalankan yang baru
+
+---
+
+## 📋 Informasi yang Dikirim ke Discord
+
+Setiap laporan berisi:
+
+| Kategori | Info |
+|----------|------|
+| 🎯 Status | Status Fisch, Nama akun, Status keseluruhan |
+| 📈 Performa | Ping (ms), Memory (MB/GB), FPS |
+| 🗺️ Game | Jumlah player, Posisi karakter, Level/Rank |
+| 💰 Coin | Coin saat ini, +Coin sesi, Estimasi coin/jam |
+| 🕐 Meta | Nomor laporan, Interval, Waktu |
+
+---
+
+## ⚙️ Konfigurasi
+
+Edit bagian `CONFIG` di awal script:
+
+```lua
+local CONFIG = {
+    WEBHOOK_URL = "https://discord.com/api/webhooks/GANTI_INI",
+    DISCORD_ID  = "GANTI_USER_ID_DISCORD",
+    AVATAR_URL  = "https://files.catbox.moe/wz24ac.png",
+    INTERVAL    = 60,  -- detik antar laporan
+}
+```
+
+| Parameter | Keterangan |
+|-----------|------------|
+| `WEBHOOK_URL` | URL Discord Webhook tempat laporan dikirim |
+| `DISCORD_ID` | User ID Discord kamu (untuk di-mention saat disconnect) |
+| `AVATAR_URL` | URL gambar avatar bot Discord |
+| `INTERVAL` | Jeda antar laporan dalam detik |
+
+> **Catatan:** Webhook URL dan Discord ID juga bisa diisi langsung di GUI tanpa edit script, dan akan tersimpan otomatis.
 
 ---
 
 ## 🚀 Cara Pakai
 
-### 1. Execute Script
-Paste di executor Roblox kamu:
+### Via Loadstring (GitHub Raw)
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/yurakuncoba-ship-it/MONITORING-DEVICE-YURXZ/main/MONITORING-DEVICE-YURXZ.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/YURXZandyow/MONITORING-DEVICE-YURXZ/main/MONITORING_DEVICE_YURXZ.lua"))()
 ```
 
-### 2. Isi Webhook
-- Masukkan **Discord Webhook URL** kamu
-- Masukkan **Discord ID** kamu (opsional, untuk ping saat disconnect)
-- Klik **Save** agar tersimpan permanen
-
-### 3. Pilih Interval
-Pilih seberapa sering laporan dikirim: `30s`, `1m`, `2m`, atau `5m`
-
-### 4. Start
-Klik tombol **▶ START** dan GUI akan otomatis menghilang
+### Via Paste Langsung
+Salin seluruh isi script dan paste ke executor, lalu execute.
 
 ---
 
-## 📋 Isi Laporan Discord
+## 🎮 Cara Menggunakan GUI
 
-| Field | Keterangan |
-|-------|-----------|
-| 🎣 Status | Status aktivitas (Fishing, Jalan, AFK, dll) |
-| 👤 Akun | Username Roblox (tersembunyi/spoiler) |
-| 📊 Kondisi | Kondisi keseluruhan (Normal, Lag, dll) |
-| 📶 Ping | Ping ke server (ms) |
-| 🧠 RAM | Penggunaan RAM |
-| 🖥️ FPS | Frame per second |
-| 💻 CPU | Beban CPU |
-| 👥 Player | Jumlah player di server |
-| 📍 Posisi | Koordinat karakter |
-| ⭐ Level | Level/Rank karakter |
-| 💰 Coin | Jumlah currency saat ini |
-| 📈 +Sesi | Coin yang didapat dalam sesi ini |
-| ⚡ /Jam | Estimasi coin per jam |
+1. **Isi Webhook URL** — paste Discord Webhook URL di kolom pertama
+2. **Isi Discord ID** — (opsional) untuk mention saat disconnect
+3. **Pilih Interval** — pilih 30s, 1 mnt, 2 mnt, atau 5 mnt
+4. **Klik START MONITORING** — laporan langsung dikirim ke Discord
+5. Klik **STOP** kapan saja untuk menghentikan
+
+> GUI akan otomatis menyembunyikan diri setelah monitoring dimulai.
 
 ---
 
-## ⚙️ Executor yang Didukung
+## 🛠️ Executor yang Didukung
 
-- Synapse X
-- KRNL
-- Fluxus
-- Delta
-- Arceus X
-- Hydrogen
-- Trigon
-- Dan executor lainnya
+| Executor | Status |
+|----------|--------|
+| Synapse X | ✅ |
+| KRNL | ✅ |
+| Fluxus | ✅ |
+| Delta | ✅ |
+| Arceus X | ✅ |
+| Hydrogen | ✅ |
+| Trigon | ✅ |
+| Lainnya | ⚠️ Mungkin support (tergantung fitur HTTP) |
 
----
-
-## ⚠️ Catatan
-
-- Pastikan **HTTP Request** diaktifkan di executor
-- Webhook URL harus dari Discord (`discord.com/api/webhooks/...`)
-- Jangan share Webhook URL kamu ke publik
+> **Penting:** Executor harus mendukung HTTP Request untuk mengirim laporan ke Discord Webhook.
 
 ---
 
-*Made by YURXZ*
+## 📌 Command Tambahan
 
+Hentikan monitoring dari console/script lain:
+```lua
+getgenv().MD_Stop()
+```
+
+---
+
+## 🎮 Game yang Cocok
+
+Script ini dioptimalkan untuk **Fisch** (game memancing Roblox), namun bisa digunakan di game Roblox apapun yang memiliki `leaderstats`.
+
+---
+
+## ⚠️ Catatan Penting
+
+- Pastikan Discord Webhook URL valid sebelum memulai
+- Memory warning aktif di **2500 MB**, critical di **4000 MB**
+- AFK terdeteksi setelah karakter tidak bergerak selama **60 detik**
+- Disconnect alert dikirim setelah ping timeout selama **30 detik**
+
+---
+
+## 👤 Credits
+
+Dibuat oleh **YURXZ** — v8.0 Compact Edition
