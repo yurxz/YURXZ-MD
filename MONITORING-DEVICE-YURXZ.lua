@@ -100,10 +100,9 @@ task.spawn(function()
     end
     connectLS()
     player.CharacterAdded:Connect(function()
-        task.wait(2)
-        coinStart=coinCurrent
-        coinEarned=0
-        connectLS()
+        task.wait(3)
+        local ls=player:FindFirstChild("leaderstats")
+        if ls then tryConnectLS(ls) end
     end)
 end)
 
@@ -356,6 +355,19 @@ local function startDisconnectWatch()
             local gok,loaded=pcall(function() return game:IsLoaded() end)
             if gok and not loaded and not disconnectSent then sendDisconnectAlert("Game tidak loaded") end
         end
+    end)
+    -- detect kick/disconnect dari Roblox
+    task.spawn(function()
+        game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(state)
+            if state==Enum.TeleportState.Failed and not disconnectSent then
+                sendDisconnectAlert("Teleport gagal / Kicked")
+            end
+        end)
+    end)
+    task.spawn(function()
+        game.Close:Connect(function()
+            if not disconnectSent then sendDisconnectAlert("Game ditutup / Disconnect") end
+        end)
     end)
 end
 
